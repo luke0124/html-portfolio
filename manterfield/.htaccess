@@ -54,6 +54,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^projects/16-toll-bar-road-rotherham-garage-construction-patio(/|\.html)?$ /projects/toll-bar-road-rotherham-garage-construction.html [R=301,L]
   RewriteCond %{DOCUMENT_ROOT}/projects/$1.html -f
   RewriteRule ^projects/([A-Za-z0-9_-]+)/?$ /projects/$1.html [R=301,L]
+  # Any project page that has been removed goes to the project list
+  RewriteCond %{DOCUMENT_ROOT}/projects/$1.html !-f
+  RewriteRule ^projects/([A-Za-z0-9_-]+)\.html$ /projects.html [R=301,L]
   # ...and any old project that no longer exists goes to the project list
   RewriteRule ^projects/[A-Za-z0-9_-]+/?$ /projects.html [R=301,L]
 
