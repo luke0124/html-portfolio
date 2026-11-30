@@ -149,7 +149,7 @@ def build(bp, projects):
     for s in services:
         img_style = f' style="{s["img_style"]}"' if s["img_style"] else ""
         arts.append(f'''      <article class="svc" id="{s["id"]}">
-        <div class="svc-head reveal"><span class="num">{s["num"]}</span><h2><a href="services/{s["id"]}.html">{html.escape(s["name"])}</a></h2><img src="{s["img"]}" {_srcset(bp, s["img"], "", "(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 46vw, 30vw")} alt="{html.escape(s["alt"])}" loading="lazy"{img_style}></div>
+        <div class="svc-head reveal"><span class="num">{s["num"]}</span><h2><a href="services/{s["id"]}.html">{html.escape(s["name"])}</a></h2><img src="{s["img"]}" {_srcset(bp, s["img"], "", "(max-width: 960px) calc(100vw - 32px), 40vw")} alt="{html.escape(s["alt"])}" loading="lazy"{img_style}></div>
         <div class="svc-body reveal">
           {s["lead_html"]}
           <a class="link-row" href="services/{s["id"]}.html">More about {html.escape(s["name"].lower())} in Barnsley{arrow}</a>
@@ -158,7 +158,7 @@ def build(bp, projects):
     path = os.path.join(site, "services.html")
     page = open(path, encoding="utf-8").read()
     page, n = re.subn(r"<!-- services:start -->.*?<!-- services:end -->",
-                      lambda m: "<!-- services:start -->\n    <div class=\"wrap svc-grid\">\n" + "\n\n".join(arts) + "\n    </div>\n    <!-- services:end -->",
+                      lambda m: "<!-- services:start -->\n    <div class=\"wrap\">\n" + "\n\n".join(arts) + "\n    </div>\n    <!-- services:end -->",
                       page, flags=re.S)
     assert n == 1, "services markers missing in services.html"
     chips = "".join(f'<a href="services/{s["id"]}.html">{html.escape(s["name"])}</a>' for s in services)
