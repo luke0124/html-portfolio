@@ -1949,7 +1949,8 @@
   "text": "Stairfoot Porch and Ramp\n\nConstructed ramp access and porch for Customer who was having mobility issues",
   "cats": [
    "renovations"
-  ]
+  ],
+  "cat": "building"
  },
  {
   "slug": "woolley-grange-extension",
