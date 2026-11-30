@@ -214,7 +214,7 @@ section { position: relative; }
 .more-wrap[hidden] { display: none; }
 
 /* Why choose us */
-.why { display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line-dark); }
+.why { display: grid; gap: 0; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .why { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .why { grid-template-columns: repeat(3, 1fr); } }
 .why div { padding: 26px 0 30px; border-bottom: 1px solid var(--line-dark); font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -0.025em; display: flex; gap: 14px; align-items: baseline; }
@@ -398,13 +398,14 @@ form.enquiry { display: grid; gap: 18px; }
 .cta-inline:hover { color: #fff; }
 
 /* Home: three promises */
-.promises .eyebrow { margin-bottom: clamp(24px, 3vw, 40px); }
-.promise-grid { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ink); }
+.promises { padding-top: clamp(56px, 7vw, 100px); }
+.promises-title { font-size: clamp(32px, 4.6vw, 64px); margin-bottom: clamp(20px, 2.4vw, 32px); }
+.promise-grid { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
 @media (min-width: 900px) { .promise-grid { grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 3vw, 48px); } }
 .promise { padding: 22px 0 30px; border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) { .promise { border-bottom: 0; padding-bottom: 8px; } }
 .promise .num { display: block; font-size: 15px; font-weight: 600; color: var(--purple); margin-bottom: clamp(18px, 3vw, 56px); }
-.promise h2 { font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.035em; line-height: 1.04; max-width: 12ch; }
+.promise h3 { font-size: clamp(28px, 3vw, 44px); letter-spacing: -0.035em; line-height: 1.04; max-width: 12ch; }
 .promise p { margin-top: 14px; font-size: clamp(17px, 1.4vw, 20px); font-weight: 500; line-height: 1.4; color: var(--ink-soft); max-width: 28ch; }
 
 .inline-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -514,3 +515,18 @@ form.enquiry { display: grid; gap: 18px; }
 
 /* Rogue Traders sits on the darker grey: use the deeper green so it passes 4.5:1 */
 .rogue-section .rogue-sub, .rogue-section .rogue-advice h3 { color: #256a10; }
+
+/* Services overview: cards, three across on laptops */
+.svc-grid { display: grid; grid-template-columns: 1fr; gap: 44px; padding-bottom: clamp(64px, 8vw, 110px); }
+@media (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; gap: 56px 24px; } }
+@media (min-width: 1024px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: 56px 28px; } }
+.svc-grid .svc { display: flex; flex-direction: column; padding: 0; border-top: 0; gap: 0; }
+.svc-grid .svc-head { display: flex; flex-direction: column; }
+.svc-grid .svc-head img { order: -1; margin: 0 0 18px; aspect-ratio: 4 / 3 !important; }
+.svc-grid #building .svc-head img { object-position: 50% 0 !important; }
+.svc-grid .svc-head .num { margin-bottom: 6px; }
+.svc-grid .svc-head h2 { font-size: clamp(26px, 2.2vw, 32px); }
+.svc-grid .svc-body { margin-top: 12px; display: flex; flex-direction: column; flex: 1; }
+.svc-grid .svc-body p.lead { font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+.svc-grid .svc-body .link-row { margin-top: auto; padding-top: 14px; font-size: 17px; }
+.svc-grid .svc-body p.lead { margin-bottom: 20px; }
