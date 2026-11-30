@@ -249,6 +249,16 @@ section { position: relative; }
 /* Service detail blocks */
 .svc { display: grid; gap: clamp(28px, 4vw, 72px); padding: clamp(56px, 7vw, 110px) 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
 @media (min-width: 960px) { .svc { grid-template-columns: 5fr 7fr; } }
+/* Laptops: the text on the right starts level with the top of the photo */
+@media (min-width: 960px) {
+  .svc { row-gap: 0; }
+  .svc-head { display: contents; }
+  .svc-head .num { grid-column: 1; grid-row: 1; }
+  .svc-head h2 { grid-column: 1; grid-row: 2; margin-bottom: 28px; }
+  .svc .svc-head img { grid-column: 1; grid-row: 3; margin-top: 0; }
+  .svc-body > :first-child { margin-top: -0.22em; }
+  .svc-body { grid-column: 2; grid-row: 3; }
+}
 .svc-head .num { display: block; font-weight: 600; color: var(--ink-soft); margin-bottom: 14px; font-size: 15px; }
 .svc-head h2 { font-size: clamp(36px, 4.6vw, 68px); }
 .svc-head img { margin-top: 28px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
