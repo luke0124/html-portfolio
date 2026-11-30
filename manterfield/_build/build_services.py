@@ -149,7 +149,7 @@ def build(bp, projects):
     for s in services:
         img_style = f' style="{s["img_style"]}"' if s["img_style"] else ""
         arts.append(f'''      <article class="svc" id="{s["id"]}">
-        <div class="svc-head reveal"><span class="num">{s["num"]}</span><h2><a href="services/{s["id"]}.html">{html.escape(s["name"])}</a></h2><img src="{s["img"]}" {_srcset(bp, s["img"], "", "(max-width: 960px) calc(100vw - 32px), 40vw")} alt="{html.escape(s["alt"])}" loading="lazy"{img_style}></div>
+        <div class="svc-head reveal"><span class="num">{s["num"]}</span><h2><a href="services/{s["id"]}.html">{html.escape(s["name"])}</a></h2><img src="{s["img"]}" {_srcset(bp, s["img"], "", "(max-width: 960px) calc(100vw - 32px), 46vw")} alt="{html.escape(s["alt"])}" loading="lazy"{img_style}></div>
         <div class="svc-body reveal">
           {s["lead_html"]}
           <a class="link-row" href="services/{s["id"]}.html">More about {html.escape(s["name"].lower())} in Barnsley{arrow}</a>
