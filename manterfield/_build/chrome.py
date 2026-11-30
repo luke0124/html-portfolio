@@ -60,6 +60,7 @@ def header(root, page):
     <a class="brand" href="{root}index.html" aria-label="Manterfield Building &amp; Roofing — home">{logo}</a>
     <div class="header-actions">
       <a class="header-call" href="tel:01226781344">01226 781344</a>
+      <a class="header-call-m" href="tel:01226781344" aria-label="Call us on 01226 781344"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </header>
@@ -79,7 +80,18 @@ def header(root, page):
 '''
 
 
-def footer(root):
+FOOT_CTA = ('      <div class="foot-cta">\n'
+            '        <h2>Tell us about your project</h2>\n'
+            '        <a class="link-row" href="{root}contact.html">Call for a FREE home consultation &amp; quotation{arrow}</a>\n'
+            '      </div>\n')
+
+
+def page_has_cta(s, page):
+    """Pages that already end with their own 'call us' section, or are the contact page."""
+    return page == "contact" or 'class="dark pad cta"' in s or "Planning something similar?" in s
+
+
+def footer(root, cta=True):
     social = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for u, t in SOCIAL)
     nav = "".join(f'<li><a href="{root}{h}">{t}</a></li>' for h, t, _ in NAV)
     svc = "".join(f'<li><a href="{root}services/{s}.html">{t}</a></li>' for s, t in SERVICES)
@@ -88,11 +100,7 @@ def footer(root):
   <footer class="site-footer">
     <div class="wrap">
       <div class="wordmark" aria-hidden="true">Manterfield</div>
-      <div class="foot-cta">
-        <h2>Tell us about your project</h2>
-        <a class="link-row" href="{root}contact.html">Call for a FREE home consultation &amp; quotation{ARROW}</a>
-      </div>
-      <div class="foot-grid">
+{FOOT_CTA.format(root=root, arrow=ARROW) if cta else ""}      <div class="foot-grid">
         <div><a href="tel:01226781344">01226 781344</a><br><a href="tel:07841204807">07841 204807</a><br><a href="mailto:manterfield1@btinternet.com">manterfield1@btinternet.com</a><br><span class="foot-hours">Mon&ndash;Fri 8am&ndash;5pm</span></div>
         <div class="r"><ul>{social}</ul></div>
         <div><ul>{nav}</ul></div>
@@ -126,7 +134,7 @@ def apply():
         body = re.search(r"<body[^>]*>\n?", s)
         s = s[:body.end()] + header(root, page) + s[body.end():]
         script = re.search(r'[ \t]*<script src="[^"]*js/main\.js', s)
-        s = s[:script.start()] + footer(root) + s[script.start():]
+        s = s[:script.start()] + footer(root, cta=not page_has_cta(s, page)) + s[script.start():]
         with open(path, "w", encoding="utf-8") as f:
             f.write(s)
     print(f"chrome: header, menu and footer written into {len(pages())} pages")
