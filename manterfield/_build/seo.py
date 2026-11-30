@@ -30,7 +30,7 @@ LOCAL_BUSINESS = {
     "@id": DOMAIN + "/#business",
     "name": "Manterfield Building & Roofing Ltd",
     "url": DOMAIN + "/",
-    "logo": DOMAIN + "/images/logo-round.webp",
+    "logo": DOMAIN + "/images/logo-van.webp",
     "image": DOMAIN + "/" + DEFAULT_IMAGE,
     "description": "Family run builders and roofers in Barnsley, South Yorkshire: building, extensions, roofing, renovations and loft conversions.",
     "telephone": "+441226781344",
