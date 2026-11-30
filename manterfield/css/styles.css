@@ -124,7 +124,9 @@ body.menu-open { overflow: hidden; }
 .page-hero { padding: clamp(180px, 20vw, 240px) 0 clamp(40px, 6vw, 80px); }
 .page-hero h1 { font-size: clamp(44px, 8vw, 120px); letter-spacing: -0.045em; }
 .page-hero p { max-width: 46ch; margin-top: 22px; font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; color: var(--ink-soft); }
-.page-hero .crumb { display: block; margin-bottom: 18px; color: var(--ink-soft); font-weight: 600; font-size: 15px; }
+.page-hero .crumb, .proj-hero .crumb { display: block; margin-bottom: 20px; color: var(--purple); font-weight: 600; font-size: clamp(16px, 1.4vw, 20px); letter-spacing: -0.01em; }
+.page-hero .crumb::before, .proj-hero .crumb::before { content: ""; display: inline-block; vertical-align: middle; margin: -0.15em 12px 0 0; width: 28px; height: 4px; border-radius: 2px; background: var(--lime); }
+.proj-hero .crumb a { color: inherit; }
 
 /* ---------- Sections ---------- */
 section { position: relative; }
