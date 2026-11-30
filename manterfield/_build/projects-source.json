@@ -203,6 +203,30 @@
   "cover_pos": "50% 30%"
  },
  {
+  "slug": "barnsley-civic",
+  "title": "Barnsley Civic",
+  "imgs": [
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x",
+   "x"
+  ],
+  "text": "A commercial project at The Civic in Barnsley town centre. We safely demolished a failing external brick and concrete staircase beside the building's rear entrance, cleared the site and rebuilt the area with new matching brickwork and coping. The new raised section was waterproofed with a liquid-applied roofing system, and the courtyard was relaid with natural stone setts to finish a clean, safe entrance for visitors.",
+  "cats": [
+   "commercial-projects"
+  ],
+  "cat": "commercial",
+  "area": "Barnsley"
+ },
+ {
   "slug": "bedroom-balcony-upvc-doors",
   "title": "Bedroom with Balcony UPVC Doors",
   "imgs": [
