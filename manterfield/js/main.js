@@ -176,18 +176,24 @@
       window.location.href = 'mailto:manterfield1@btinternet.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
 
+    // Arrived back here after sending without JavaScript running
+    if (/[?&]sent=1/.test(location.search)) okBox.classList.add('show');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       okBox.classList.remove('show');
       errBox.classList.remove('show');
       if (!form.reportValidity()) return;
       var d = new FormData(form);
-      d.append('elapsed', String(Date.now() - shownAt));
+      // Filled in too fast to be a person: quietly ignore (spam bots)
+      if (Date.now() - shownAt < 3000) { form.reset(); okBox.classList.add('show'); return; }
       sendBtn.disabled = true;
       sendBtn.firstChild.textContent = 'Sending\u2026';
-      fetch(form.getAttribute('action'), { method: 'POST', body: d, headers: { 'Accept': 'application/json' } })
+      // Netlify Forms receives the enquiry and emails it to the office
+      fetch('/', { method: 'POST', body: new URLSearchParams(d).toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
         .then(function (r) {
-          return r.json().then(function (j) { return { status: r.status, body: j }; });
+          if (!r.ok) throw new Error('not sent');
+          return { body: { ok: true } };
         })
         .then(function (res) {
           if (res.body && res.body.ok) {
@@ -201,7 +207,7 @@
           }
         })
         .catch(function () {
-          // The sending script isn't available here (for example a preview site): use the visitor's email app instead.
+          // Netlify Forms isn't available here (for example the GitHub preview): use the visitor's email app instead.
           openEmailApp(d);
           okBox.textContent = 'Your email app should now be open with your message ready to send.';
           okBox.classList.add('show');

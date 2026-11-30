@@ -231,7 +231,7 @@ def head(title, desc, root, page):
 
 def tail(root):
     return f'''  </main>
-  <script src="{root}js/main.js?v=18"></script>
+  <script src="{root}js/main.js?v=19"></script>
 </body>
 </html>
 '''
@@ -362,10 +362,11 @@ def main():
                 + listing + tail(""))
     update_home(projects)
     print(f"{n} project pages written;", counts)
-    import build_services, chrome, seo
+    import build_services, chrome, seo, netlify
     build_services.build(sys.modules[__name__], projects)
     chrome.apply()
     seo.apply()
+    netlify.apply()
 
 
 if __name__ == "__main__":

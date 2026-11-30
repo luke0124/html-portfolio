@@ -40,7 +40,7 @@ HEAD = '''<!DOCTYPE html>
 TAIL = '''      </div></div>
     </section>
   </main>
-  <script src="js/main.js?v=18"></script>
+  <script src="js/main.js?v=19"></script>
 </body>
 </html>
 '''
@@ -106,7 +106,7 @@ PRIVACY = f'''
         </ul>
 
         <h2>3. The enquiry form on this website</h2>
-        <p>When you fill in the enquiry form and press "Send enquiry", your name, email address, phone number (if you give one), the service you are interested in and your message are emailed to us by the website's hosting server. We do not store them on the website, and we use them only to reply to you and handle your enquiry, as described in this policy. If you would rather not use the form, you can phone or email us instead.</p>
+        <p>When you fill in the enquiry form and press "Send enquiry", your name, email address, phone number (if you give one), the service you are interested in and your message are sent to us through our website host, Netlify, which emails them to us and keeps a copy in our secure account so that no enquiry is lost. We delete old enquiries from there regularly, and we use them only to reply to you and handle your enquiry, as described in this policy. If you would rather not use the form, you can phone or email us instead.</p>
 
         <h2>4. How we use your information, and our legal reasons</h2>
         <ul>
