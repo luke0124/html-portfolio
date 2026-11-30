@@ -7,10 +7,8 @@
   <meta name="description" content="Patios, driveways, walls and landscaping in Barnsley, Wakefield and South Yorkshire by Manterfield Building &amp; Roofing. Family firm, FMB members. Free…">
   <meta name="theme-color" content="#221c29">
   <link rel="icon" href="../images/favicon-round.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=44">
+  <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css?v=46">
   <!-- site-head:start -->
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__mfReady)document.documentElement.classList.remove('js')},3000)</script>
   <!-- site-head:end -->
@@ -32,7 +30,7 @@
   <!-- site-header:start -->
   <header class="site-header">
     <a class="skip" href="#main">Skip to content</a>
-    <a class="brand" href="../index.html" aria-label="Manterfield Building &amp; Roofing — home"><img src="../images/logo-mfc.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
+    <a class="brand" href="../index.html" aria-label="Manterfield Building &amp; Roofing — home"><img src="../images/logo-mfc-360.webp" srcset="../images/logo-mfc-360.webp 360w, ../images/logo-mfc.webp 640w" sizes="(min-width: 720px) 176px, 124px" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
     <div class="header-actions">
       <a class="header-call" href="tel:01226781344">01226 781344</a>
       <a class="header-call-m" href="tel:01226781344" aria-label="Call us on 01226 781344"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
@@ -41,7 +39,7 @@
   </header>
   <div class="menu" id="menu" aria-hidden="true">
     <div class="menu-top">
-      <a class="brand" href="../index.html" aria-label="Home"><img src="../images/logo-mfc.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
+      <a class="brand" href="../index.html" aria-label="Home"><img src="../images/logo-mfc-360.webp" srcset="../images/logo-mfc-360.webp 360w, ../images/logo-mfc.webp 640w" sizes="(min-width: 720px) 176px, 124px" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
       <button class="menu-btn" type="button" data-close>Close</button>
     </div>
     <nav aria-label="Main"><a href="../index.html"><span>01</span>Home</a><a href="../about.html"><span>02</span>About</a><a href="../services.html" aria-current="page"><span>03</span>Services</a><a href="../projects.html"><span>04</span>Projects</a><a href="../testimonials.html"><span>05</span>Testimonials</a><a href="../contact.html"><span>06</span>Contact</a></nav>
@@ -61,7 +59,7 @@
         <div class="svc-actions reveal"><a class="btn" href="../contact.html">Get a free quote<svg viewBox="0 0 34 14" fill="none" aria-hidden="true"><path d="M0 7h32M26 1l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="btn lime" href="tel:01226781344">01226 781344</a></div>
       </div>
     </section>
-    <div class="wrap"><img class="proj-cover reveal-img" src="../images/landscaping-driveway.jpg" srcset="../images/thumbs/svc-landscaping-driveway.jpg 960w, ../images/landscaping-driveway.jpg 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 1280px" alt="Newly rendered house with a large imprinted-concrete driveway and clipped hedge" fetchpriority="high" style="object-position:50% 60%"></div>
+    <div class="wrap"><picture><source type="image/webp" srcset="../images/thumbs/svc-landscaping-driveway.webp 960w, ../images/landscaping-driveway.webp 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 1280px"><img class="proj-cover reveal-img" src="../images/landscaping-driveway.jpg" srcset="../images/thumbs/svc-landscaping-driveway.jpg 960w, ../images/landscaping-driveway.jpg 1200w" sizes="(max-width: 900px) calc(100vw - 32px), 1280px" alt="Newly rendered house with a large imprinted-concrete driveway and clipped hedge" fetchpriority="high" style="object-position:50% 60%"></picture></div>
     <section class="wrap proj-about">
       <h2 class="reveal">Landscaping by Manterfield</h2>
       <div class="txt svc-body reveal">
@@ -82,27 +80,27 @@
         <div class="sec-head reveal"><h2>Recent landscaping projects</h2><a href="../projects.html#landscaping">See all 14</a></div>
         <div class="grid">
           <a class="project reveal" href="../projects/artificial-lawn-and-indian-stone-patio.html">
-            <div class="ph"><img src="../images/projects/artificial-lawn-and-indian-stone-patio/thumbs/007.jpg" alt="Artificial Lawn and Indian Stone Patio" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="../images/projects/artificial-lawn-and-indian-stone-patio/thumbs/007.webp"><img src="../images/projects/artificial-lawn-and-indian-stone-patio/thumbs/007.jpg" alt="Artificial Lawn and Indian Stone Patio" loading="lazy"></picture></div>
             <div class="project-meta"><span>01</span><span>Artificial Lawn and Indian Stone Patio</span><span class="cat">Barnsley</span></div>
           </a>
           <a class="project reveal" href="../projects/dootson-motors-patio-cudworth.html">
-            <div class="ph"><img src="../images/projects/dootson-motors-patio-cudworth/thumbs/006.jpg" alt="Barnsley Road Patio, Cudworth" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="../images/projects/dootson-motors-patio-cudworth/thumbs/006.webp"><img src="../images/projects/dootson-motors-patio-cudworth/thumbs/006.jpg" alt="Barnsley Road Patio, Cudworth" loading="lazy"></picture></div>
             <div class="project-meta"><span>02</span><span>Barnsley Road Patio, Cudworth</span><span class="cat">Cudworth</span></div>
           </a>
           <a class="project reveal" href="../projects/mrs-dearle-patio.html">
-            <div class="ph"><img src="../images/projects/mrs-dearle-patio/thumbs/002.jpg" alt="Mrs Dearle patio" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="../images/projects/mrs-dearle-patio/thumbs/002.webp"><img src="../images/projects/mrs-dearle-patio/thumbs/002.jpg" alt="Mrs Dearle patio" loading="lazy"></picture></div>
             <div class="project-meta"><span>03</span><span>Mrs Dearle patio</span><span class="cat">Landscaping</span></div>
           </a>
           <a class="project reveal" href="../projects/hemingfield-raised-decking-area.html">
-            <div class="ph"><img src="../images/projects/hemingfield-raised-decking-area/thumbs/007.jpg" alt="Hemingfield Raised decking area" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="../images/projects/hemingfield-raised-decking-area/thumbs/007.webp"><img src="../images/projects/hemingfield-raised-decking-area/thumbs/007.jpg" alt="Hemingfield Raised decking area" loading="lazy"></picture></div>
             <div class="project-meta"><span>04</span><span>Hemingfield Raised decking area</span><span class="cat">Hemingfield</span></div>
           </a>
           <a class="project reveal" href="../projects/ward-green-garden-work.html">
-            <div class="ph"><img src="../images/projects/ward-green-garden-work/thumbs/017.jpg" alt="Ward Green Garden work" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="../images/projects/ward-green-garden-work/thumbs/017.webp"><img src="../images/projects/ward-green-garden-work/thumbs/017.jpg" alt="Ward Green Garden work" loading="lazy"></picture></div>
             <div class="project-meta"><span>05</span><span>Ward Green Garden work</span><span class="cat">Ward Green</span></div>
           </a>
           <a class="project reveal" href="../projects/darfield-indian-stone-patio.html">
-            <div class="ph"><img src="../images/projects/darfield-indian-stone-patio/thumbs/005.jpg" alt="Darfield indian stone patio" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="../images/projects/darfield-indian-stone-patio/thumbs/005.webp"><img src="../images/projects/darfield-indian-stone-patio/thumbs/005.jpg" alt="Darfield indian stone patio" loading="lazy"></picture></div>
             <div class="project-meta"><span>06</span><span>Darfield indian stone patio</span><span class="cat">Darfield</span></div>
           </a>
         </div>
@@ -144,6 +142,6 @@
     </div>
   </footer>
   <!-- site-footer:end -->
-  <script src="../js/main.js?v=19"></script>
+  <script src="../js/main.js?v=21"></script>
 </body>
 </html>

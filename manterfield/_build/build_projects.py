@@ -203,6 +203,31 @@ def full_w(p):
         return max(im.width, COVER_WIDTH + 1)
 
 
+def card_url(p):
+    return ("images/thumbs/" + os.path.basename(p["card_img"])) if p["card_img"] else ("images/projects/" + p["slug"] + "/thumbs/" + p["imgs"][-1])
+
+
+def card_srcset(url, prefix="", sizes="(max-width: 1023px) 46vw, 31vw"):
+    """A 400px-wide copy of a project card photo, for phones and the small grid cards."""
+    src = os.path.join(SITE, url)
+    small = os.path.join(os.path.dirname(src), "c400-" + os.path.basename(src))
+    if not os.path.exists(small) or os.path.getmtime(small) < os.path.getmtime(src):
+        with Image.open(src) as im:
+            im = im.convert("RGB")
+            im.thumbnail((400, 10000), Image.LANCZOS)
+            im.save(small, quality=80, optimize=True, progressive=True)
+    with Image.open(src) as im:
+        w = im.width
+    rel = os.path.relpath(small, SITE).replace(os.sep, "/")
+    return f' srcset="{prefix}{rel} 400w, {prefix}{url} {w}w" sizes="{sizes}"'
+
+
+def cover_dims(p):
+    """width/height attributes for the cover photo, so the browser can reserve its space."""
+    with Image.open(os.path.join(SITE, "images", "projects", p["slug"], p["imgs"][-1])) as im:
+        return f' width="{im.width}" height="{im.height}"'
+
+
 def photos(slug, n):
     folder = os.path.join(SITE, "images", "projects", slug)
     return [f"{i:03d}.jpg" for i in range(1, n + 1) if os.path.exists(os.path.join(folder, f"{i:03d}.jpg"))]
@@ -218,10 +243,7 @@ def head(title, desc, root, page):
   <meta name="description" content="{e(desc)}">
   <meta name="theme-color" content="#221c29">
   <link rel="icon" href="{root}images/favicon-round.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{root}css/styles.css?v=44">
+  <link rel="stylesheet" href="{root}css/styles.css?v=46">
 </head>
 <body data-page="{page}" data-root="{root}">
   <a class="skip" href="#main">Skip to content</a>
@@ -231,7 +253,7 @@ def head(title, desc, root, page):
 
 def tail(root):
     return f'''  </main>
-  <script src="{root}js/main.js?v=19"></script>
+  <script src="{root}js/main.js?v=21"></script>
 </body>
 </html>
 '''
@@ -265,7 +287,7 @@ def main():
             about = ('<section class="wrap proj-about">\n      <h2 class="reveal">About the project</h2>\n'
                      '      <div class="txt reveal">' + "".join(f"<p>{e(x)}</p>" for x in p["paras"]) + "</div>\n    </section>")
         gallery = "\n".join(
-            f'        <a href="{base}{f}" data-lightbox><img src="{base}thumbs/{f}" alt="{e(p["title"])} \u2013 {"finished " if j == len(p["imgs"]) - 1 else ""}{kind} project{e(where)}, photo {j + 1} of {len(p["imgs"])}" loading="lazy"></a>'
+            f'        <a href="{base}{f}" data-lightbox><img src="{base}thumbs/{f}"{card_srcset("images/projects/" + p["slug"] + "/thumbs/" + f, "../", "(max-width: 699px) 48vw, (max-width: 1099px) 32vw, 24vw")} alt="{e(p["title"])} \u2013 {"finished " if j == len(p["imgs"]) - 1 else ""}{kind} project{e(where)}, photo {j + 1} of {len(p["imgs"])}" loading="lazy"></a>'
             for j, f in enumerate(p["imgs"]))
         body = f'''    <section class="wrap proj-hero">
       <span class="crumb reveal"><a href="../projects.html">Projects</a> / {e(LABEL[p["cat"]])}</span>
@@ -276,7 +298,7 @@ def main():
         <div><span>Area</span>{(f'<a href="../projects.html#{area_id(p["area"])}">{e(p["area"])}</a>') if p["area"] else "Barnsley &amp; South Yorkshire"}</div>
       </div>
     </section>
-    <div class="wrap"><img class="proj-cover reveal-img" src="{base}{p["imgs"][-1]}" srcset="{base}thumbs/cover-{COVER_WIDTH}.jpg {COVER_WIDTH}w, {base}{p["imgs"][-1]} {full_w(p)}w" sizes="(max-width: 900px) calc(100vw - 32px), 1280px" alt="{e(p["title"])}, finished" fetchpriority="high"{(" style=\"object-position:" + p["cover_pos"] + "\"") if p.get("cover_pos") else ""}></div>
+    <div class="wrap"><img class="proj-cover reveal-img" src="{base}{p["imgs"][-1]}" srcset="{base}thumbs/cover-{COVER_WIDTH}.jpg {COVER_WIDTH}w, {base}{p["imgs"][-1]} {full_w(p)}w" sizes="(max-width: 900px) calc(100vw - 32px), 1280px" alt="{e(p["title"])}, finished"{cover_dims(p)} fetchpriority="high"{(" style=\"object-position:" + p["cover_pos"] + "\"") if p.get("cover_pos") else ""}></div>
     {about}
     <section class="wrap" style="{'' if about else 'padding-top:clamp(40px,5vw,72px)'}">
       <div class="sec-head reveal"><h2>Gallery</h2><span class="muted">Tap a photo to enlarge</span></div>
@@ -310,7 +332,7 @@ def main():
          for k, plural, _ in FILTERS if counts[k]])
     cards = "\n".join(
         f'''          <a class="project reveal" data-cat="{p["cat"]}" href="projects/{p["slug"]}.html">
-            <div class="ph"><img src="{("images/thumbs/" + os.path.basename(p["card_img"])) if p["card_img"] else ("images/projects/" + p["slug"] + "/thumbs/" + p["imgs"][-1])}" alt="{e(p["title"])}" loading="lazy"{(" style=\"object-position:" + p["card_pos"] + "\"") if p.get("card_pos") else ""}></div>
+            <div class="ph"><img src="{card_url(p)}"{card_srcset(card_url(p))} alt="{e(p["title"])}" {'loading="eager" fetchpriority="high"' if i == 0 else ('loading="eager"' if i < 4 else 'loading="lazy"')}{(" style=\"object-position:" + p["card_pos"] + "\"") if p.get("card_pos") else ""}></div>
             <div class="project-meta"><span>{i + 1:02d}</span><span>{e(p["title"])}</span><span class="cat">{e(LABEL[p["cat"]])}</span></div>
           </a>''' for i, p in enumerate(projects))
     by_town = {}

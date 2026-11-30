@@ -147,9 +147,11 @@ def build(bp, projects):
     # ---- Services overview: short summary of each service linking to its own page
     arts = []
     for s in services:
-        img_style = f' style="{s["img_style"]}"' if s["img_style"] else ""
+        # the overview sets every photo to 4:3 itself, so only the crop position is passed on
+        ov = ";".join(x for x in s["img_style"].split(";") if x and not x.startswith("aspect-ratio"))
+        img_style = f' style="{ov}"' if ov else ""
         arts.append(f'''      <article class="svc" id="{s["id"]}">
-        <div class="svc-head reveal"><span class="num">{s["num"]}</span><h2><a href="services/{s["id"]}.html">{html.escape(s["name"])}</a></h2><img src="{s["img"]}" {_srcset(bp, s["img"], "", "(max-width: 960px) calc(100vw - 32px), 46vw")} alt="{html.escape(s["alt"])}" loading="lazy"{img_style}></div>
+        <div class="svc-head reveal"><span class="num">{s["num"]}</span><h2><a href="services/{s["id"]}.html">{html.escape(s["name"])}</a></h2><img src="{s["img"]}" {_srcset(bp, s["img"], "", "(max-width: 960px) calc(100vw - 32px), 46vw")} alt="{html.escape(s["alt"])}" {'loading="eager" fetchpriority="high"' if s["num"] == "01" else 'loading="lazy"'}{img_style}></div>
         <div class="svc-body reveal">
           {s["lead_html"]}
           <a class="link-row" href="services/{s["id"]}.html">More about {html.escape(s["name"].lower())} in Barnsley{arrow}</a>

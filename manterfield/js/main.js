@@ -53,11 +53,22 @@
     } else {
       // Choose ONE file up front (1080p for large screens, 720p otherwise) so only one is downloaded.
       var big = window.innerWidth >= 900 && window.innerWidth * (window.devicePixelRatio || 1) > 1280;
-      heroVideo.src = heroVideo.getAttribute(isPhone ? 'data-src-phone' : (big ? 'data-src-large' : 'data-src-small'));
+      var videoSrc = heroVideo.getAttribute(isPhone ? 'data-src-phone' : (big ? 'data-src-large' : 'data-src-small'));
+      // Visitors who have asked their device to reduce motion see the still photo; the video plays only if they press Play.
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       heroVideo.addEventListener('play', setLabel);
       heroVideo.addEventListener('pause', setLabel);
-      toggle.addEventListener('click', function () { if (heroVideo.paused) tryPlay(); else heroVideo.pause(); });
-      tryPlay();
+      toggle.addEventListener('click', function () {
+        if (!heroVideo.getAttribute('src')) { heroVideo.src = videoSrc; }
+        if (heroVideo.paused) tryPlay(); else heroVideo.pause();
+      });
+      if (calm) {
+        heroVideo.removeAttribute('autoplay');
+        setLabel();
+      } else {
+        heroVideo.src = videoSrc;
+        tryPlay();
+      }
     }
   }
 
@@ -75,7 +86,14 @@
   onScroll();
 
   /* ---------- Reveal ---------- */
-  var revealEls = document.querySelectorAll('.reveal, .reveal-img');
+  var revealEls = Array.prototype.filter.call(document.querySelectorAll('.reveal, .reveal-img'), function (el) {
+    // Anything already on screen when the page opens is shown straight away (no fade),
+    // so the first view appears as soon as possible. Only content further down fades in.
+    if (el.closest('.hero')) return true;
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) { el.classList.add('instant', 'in'); return false; }
+    return true;
+  });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

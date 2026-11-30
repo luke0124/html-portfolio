@@ -1,4 +1,6 @@
 /* Manterfield Building & Roofing — redesign */
+/* Inter Tight served from this site (latin, variable weight 100–900) */
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-tight-latin.woff2") format("woff2"); }
 :root {
   --bg: #f3f1ec;
   --bg-alt: #e9e6df;
@@ -10,6 +12,11 @@
   --on-dark-soft: #b8b2c0;
   --purple: #4a1884;
   --lime: #8eee66;
+  --white: #fff;
+  --star: #e8a317;
+  --error: #8a1c10;
+  --error-bg: #fbe9e7;
+  --green-deeper: #256a10; /* the readable green on the light grey Rogue Traders panel */
   --green-deep: #2a7511; /* readable green (5.1:1 on the page background) for small text and icons */
   --line: rgba(31, 26, 38, .16);
   --line-dark: rgba(243, 241, 236, .22);
@@ -21,6 +28,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* <picture> only swaps in WebP photos; it must not change any layout */
+picture { display: contents; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -39,7 +48,7 @@ h1, h2, h3, h4, p { margin: 0; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 ::selection { background: var(--lime); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--lime); }
-.dark :focus-visible, .menu :focus-visible, .lightbox :focus-visible, .hero :focus-visible, .site-header :focus-visible { outline-color: #fff; }
+.dark :focus-visible, .menu :focus-visible, .lightbox :focus-visible, .hero :focus-visible, .site-header :focus-visible { outline-color: var(--white); }
 
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .eyebrow { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
@@ -104,7 +113,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 body.menu-open { overflow: hidden; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; height: 100vh; height: 100lvh; min-height: 560px; color: #fff; overflow: hidden; background: var(--dark); }
+.hero { position: relative; height: 100vh; height: 100lvh; min-height: 560px; color: var(--white); overflow: hidden; background: var(--dark); }
 .hero img, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: heroIn 2.2s var(--ease) forwards; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,15,25,.35) 0%, rgba(20,15,25,0) 28%, rgba(20,15,25,0) 50%, rgba(20,15,25,.72) 100%); }
 .hero-inner { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding-bottom: clamp(28px, 5vw, 56px); }
@@ -116,7 +125,7 @@ body.menu-open { overflow: hidden; }
 .hero-meta a svg { width: 30px; height: 12px; }
 .hero-toggle {
   position: absolute; z-index: 3; right: var(--gutter); top: 50%; transform: translateY(-50%);
-  border: 1px solid rgba(255,255,255,.45); background: rgba(20,15,25,.35); color: #fff;
+  border: 1px solid rgba(255,255,255,.45); background: rgba(20,15,25,.35); color: var(--white);
   font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: .8; transition: opacity .2s;
 }
@@ -255,7 +264,7 @@ section { position: relative; }
 @media (min-width: 960px) {
   .svc { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: clamp(48px, 6vw, 96px); row-gap: 0; padding: clamp(48px, 5vw, 80px) 0; }
   .svc-head { display: contents; }
-  .svc .svc-head img { grid-column: 1; grid-row: 1 / -1; margin-top: 0; aspect-ratio: 4 / 3 !important; }
+  .svc .svc-head img { grid-column: 1; grid-row: 1 / -1; margin-top: 0; aspect-ratio: 4 / 3; }
   .svc-head .num { grid-column: 2; grid-row: 2; }
   .svc-head h2 { grid-column: 2; grid-row: 3; margin-bottom: 22px; }
   .svc-body { grid-column: 2; grid-row: 4; }
@@ -320,7 +329,7 @@ form.enquiry { display: grid; gap: 18px; }
 .btn:hover { background: var(--purple); }
 .btn svg { width: 30px; height: 12px; }
 .btn.lime { background: var(--lime); color: var(--ink); }
-.btn.lime:hover { background: #fff; }
+.btn.lime:hover { background: var(--white); }
 .form-note { font-size: 15px; color: var(--ink-soft); }
 .form-ok { display: none; padding: 18px; border-radius: var(--radius); background: var(--dark); color: var(--on-dark); font-weight: 600; }
 .form-ok.show { display: block; }
@@ -356,11 +365,19 @@ form.enquiry { display: grid; gap: 18px; }
 .js .reveal:not(.in) { opacity: 0; transform: translateY(28px); }
 .reveal-img { transition: clip-path 1.2s var(--ease); }
 .js .reveal-img:not(.in) { clip-path: inset(8% 0 0 0); }
+.reveal.instant, .reveal-img.instant { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
-  .reveal-img { clip-path: none; }
+  /* No sliding, zooming or wiping: things fade in place instead, so changes are still visible */
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color !important; transition-duration: .2s !important; transition-delay: 0s !important; }
+  .js .reveal:not(.in) { transform: none; }
+  .reveal-img, .js .reveal-img:not(.in) { clip-path: none; }
   .hero img, .hero video { transform: none; }
+  .menu nav a { transform: none; }
+  .menu, .menu.is-open { clip-path: none; }
+  .menu { opacity: 0; }
+  .menu.is-open { opacity: 1; }
+  .project:hover img, .project img { transform: none !important; }
 }
 
 /* ---------- Project detail ---------- */
@@ -404,7 +421,7 @@ form.enquiry { display: grid; gap: 18px; }
 .lede-strong { font-size: clamp(26px, 3.4vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; max-width: 22ch; text-wrap: balance; }
 
 /* FMB membership band */
-.fmb-band { background: #fff; border-bottom: 1px solid var(--line); }
+.fmb-band { background: var(--white); border-bottom: 1px solid var(--line); }
 .fmb-inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding-top: clamp(22px, 3vw, 36px); padding-bottom: clamp(22px, 3vw, 36px); }
 .fmb-inner img { width: clamp(150px, 20vw, 260px); flex: none; }
 .fmb-title { font-size: clamp(19px, 2vw, 30px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
@@ -413,7 +430,7 @@ form.enquiry { display: grid; gap: 18px; }
 .foot-fmb { display: inline-flex; align-items: center; gap: 12px; }
 .foot-fmb img { width: 120px; }
 .cta-inline { color: var(--lime); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.cta-inline:hover { color: #fff; }
+.cta-inline:hover { color: var(--white); }
 
 /* Home: three promises */
 .promises { padding-top: clamp(56px, 7vw, 100px); }
@@ -445,7 +462,7 @@ form.enquiry { display: grid; gap: 18px; }
 .rogue-body p strong { color: var(--ink); font-weight: 600; }
 .rogue-body h3 { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -0.03em; line-height: 1.1; margin-top: clamp(36px, 4vw, 56px); padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink); }
 .rogue-body .ticks { margin-top: 12px; }
-.rogue-advice { margin-top: clamp(40px, 5vw, 64px); padding: clamp(22px, 3vw, 36px); background: #fff; border-left: 4px solid var(--green-deep); border-radius: var(--radius); }
+.rogue-advice { margin-top: clamp(40px, 5vw, 64px); padding: clamp(22px, 3vw, 36px); background: var(--white); border-left: 4px solid var(--green-deep); border-radius: var(--radius); }
 .rogue-advice h3 { margin-top: 0; padding-top: 0; border-top: 0; color: var(--green-deep); }
 .rogue-advice p { color: var(--ink); }
 
@@ -457,7 +474,7 @@ form.enquiry { display: grid; gap: 18px; }
 .promise p { max-width: 36ch; }
 @media (max-width: 899px) { .foot-grid .r:not(.end) { grid-column: 1 / -1; text-align: left; } }
 
-.t-card footer .stars { color: #e8a317; letter-spacing: 2px; font-size: 14px; white-space: nowrap; }
+.t-card footer .stars { color: var(--star); letter-spacing: 2px; font-size: 14px; white-space: nowrap; }
 .t-card footer { align-items: center; }
 
 /* About intro: photo fills the space under the heading on wide screens */
@@ -483,7 +500,7 @@ form.enquiry { display: grid; gap: 18px; }
 
 /* Enquiry form: hidden spam trap and error message */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-err { display: none; padding: 16px 18px; border-radius: var(--radius); background: #fbe9e7; color: #7a1c10; font-weight: 600; }
+.form-err { display: none; padding: 16px 18px; border-radius: var(--radius); background: var(--error-bg); color: var(--error); font-weight: 600; }
 .form-err.show { display: block; }
 .btn:disabled { opacity: .6; cursor: progress; }
 
@@ -522,14 +539,14 @@ form.enquiry { display: grid; gap: 18px; }
 @media (min-width: 720px) { .header-call-m { display: none; } }
 /* Hero quote button */
 .hero-meta .hero-btn { font-size: 16px; padding: 13px 18px; gap: 14px; }
-.hero-meta .hero-btn:hover { background: #fff; color: var(--ink); }
+.hero-meta .hero-btn:hover { background: var(--white); color: var(--ink); }
 @media (max-width: 520px) { .hero-meta { flex-direction: column; align-items: flex-start; gap: 16px; } }
 /* Google reviews badge in the FMB strip */
 .review-badge { margin-left: auto; display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 16px; white-space: nowrap; transition: border-color .2s; }
 .review-badge:hover { border-color: var(--ink); }
-.review-badge .stars { color: #e8a317; letter-spacing: 2px; font-size: 18px; }
+.review-badge .stars { color: var(--star); letter-spacing: 2px; font-size: 18px; }
 .review-badge strong { font-weight: 700; }
 @media (max-width: 899px) { .fmb-inner { flex-wrap: wrap; } .review-badge { margin-left: 0; } }
 
 /* Rogue Traders sits on the darker grey: use the deeper green so it passes 4.5:1 */
-.rogue-section .rogue-sub, .rogue-section .rogue-advice h3 { color: #256a10; }
+.rogue-section .rogue-sub, .rogue-section .rogue-advice h3 { color: var(--green-deeper); }

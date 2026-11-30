@@ -7,10 +7,8 @@
   <meta name="description" content="Family run builders in Barnsley, South Yorkshire. Building, extensions, roofing, renovations and loft conversions. Free home consultation & quote.">
   <meta name="theme-color" content="#221c29">
   <link rel="icon" href="images/favicon-round.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=44">
+  <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=46">
   <!-- site-head:start -->
   <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__mfReady)document.documentElement.classList.remove('js')},3000)</script>
   <!-- site-head:end -->
@@ -31,7 +29,7 @@
   <!-- site-header:start -->
   <header class="site-header">
     <a class="skip" href="#main">Skip to content</a>
-    <a class="brand" href="index.html" aria-label="Manterfield Building &amp; Roofing — home"><img src="images/logo-mfc.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
+    <a class="brand" href="index.html" aria-label="Manterfield Building &amp; Roofing — home"><img src="images/logo-mfc-360.webp" srcset="images/logo-mfc-360.webp 360w, images/logo-mfc.webp 640w" sizes="(min-width: 720px) 176px, 124px" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
     <div class="header-actions">
       <a class="header-call" href="tel:01226781344">01226 781344</a>
       <a class="header-call-m" href="tel:01226781344" aria-label="Call us on 01226 781344"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
@@ -40,7 +38,7 @@
   </header>
   <div class="menu" id="menu" aria-hidden="true">
     <div class="menu-top">
-      <a class="brand" href="index.html" aria-label="Home"><img src="images/logo-mfc.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
+      <a class="brand" href="index.html" aria-label="Home"><img src="images/logo-mfc-360.webp" srcset="images/logo-mfc-360.webp 360w, images/logo-mfc.webp 640w" sizes="(min-width: 720px) 176px, 124px" alt="Manterfield Building &amp; Roofing" width="640" height="640"></a>
       <button class="menu-btn" type="button" data-close>Close</button>
     </div>
     <nav aria-label="Main"><a href="index.html" aria-current="page"><span>01</span>Home</a><a href="about.html"><span>02</span>About</a><a href="services.html"><span>03</span>Services</a><a href="projects.html"><span>04</span>Projects</a><a href="testimonials.html"><span>05</span>Testimonials</a><a href="contact.html"><span>06</span>Contact</a></nav>
@@ -96,7 +94,7 @@
       </div>
     </section>
 
-    <img class="full-bleed reveal-img" src="images/stone-cottage-cleared.jpg" alt="Stone cottage with a new sandstone slate roof and three roof windows" loading="lazy" style="object-position: 50% 25%">
+    <picture><source type="image/webp" srcset="images/stone-cottage-cleared.webp"><img class="full-bleed reveal-img" src="images/stone-cottage-cleared.jpg" alt="Stone cottage with a new sandstone slate roof and three roof windows" loading="lazy" style="object-position: 50% 25%"></picture>
 
     <section class="pad">
       <div class="wrap">
@@ -109,7 +107,7 @@
     <section class="dark pad" style="padding-bottom:0">
       <div class="wrap">
         <div class="split">
-          <figure class="reveal-img"><img src="images/home-about-before-after.jpg" alt="Two Manterfield projects side by side: a stone house with a glazed balcony and bi-fold doors, and a brick rear extension with roof windows and solar panels above" loading="lazy" style="aspect-ratio:1/1"></figure>
+          <figure class="reveal-img"><picture><source type="image/webp" srcset="images/home-about-before-after.webp"><img src="images/home-about-before-after.jpg" alt="Two Manterfield projects side by side: a stone house with a glazed balcony and bi-fold doors, and a brick rear extension with roof windows and solar panels above" loading="lazy" style="aspect-ratio:1/1"></picture></figure>
           <div class="prose reveal">
             <p>At Manterfield Building and Roofing, we are a well-established family business who have been proudly serving the local area for over 30 years. Our work covers two core divisions &mdash; Building and Roofing &mdash; with Craig &amp; Wayne personally overseeing every project from start to finish.</p>
             <p>No job is too big or too small. From minor roof repairs to a major structural renovation, our team is fully equipped to deliver the highest standard of workmanship.</p>
@@ -151,19 +149,19 @@
         <div class="projects two">
           <!-- featured:start -->
           <a class="project reveal" href="projects/two-storey-structural-transformation.html">
-            <div class="ph"><img src="images/home-cards/two-storey-structural-transformation.jpg" alt="Two-Storey Structural Transformation" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="images/home-cards/two-storey-structural-transformation.webp"><img src="images/home-cards/two-storey-structural-transformation.jpg" alt="Two-Storey Structural Transformation" loading="lazy"></picture></div>
             <div class="project-meta"><span>01</span><span>Two-Storey Structural Transformation</span><span class="cat">Extension</span></div>
           </a>
           <a class="project reveal" href="projects/stone-barn-renovation.html">
-            <div class="ph"><img src="images/home-cards/stone-barn-renovation.jpg" alt="Stone Barn Renovation" loading="lazy"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="images/home-cards/stone-barn-renovation.webp"><img src="images/home-cards/stone-barn-renovation.jpg" alt="Stone Barn Renovation" loading="lazy"></picture></div>
             <div class="project-meta"><span>02</span><span>Stone Barn Renovation</span><span class="cat">Renovation</span></div>
           </a>
           <a class="project reveal" href="projects/kitchen-extension.html">
-            <div class="ph"><img src="images/home-cards/kitchen-extension.jpg" alt="Open-Plan Kitchen, Dining &amp; Family Extension" loading="lazy" style="object-position:50% 72%"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="images/home-cards/kitchen-extension.webp"><img src="images/home-cards/kitchen-extension.jpg" alt="Open-Plan Kitchen, Dining &amp; Family Extension" loading="lazy" style="object-position:50% 72%"></picture></div>
             <div class="project-meta"><span>03</span><span>Open-Plan Kitchen, Dining &amp; Family Extension</span><span class="cat">Extension</span></div>
           </a>
           <a class="project reveal" href="projects/new-roof.html">
-            <div class="ph"><img src="images/home-cards/new-roof.jpg" alt="New Roof" loading="lazy" style="object-position:50% 30%"></div>
+            <div class="ph"><picture><source type="image/webp" srcset="images/home-cards/new-roof.webp"><img src="images/home-cards/new-roof.jpg" alt="New Roof" loading="lazy" style="object-position:50% 30%"></picture></div>
             <div class="project-meta"><span>04</span><span>New Roof</span><span class="cat">Roofing</span></div>
           </a>
           <!-- featured:end -->
@@ -206,7 +204,7 @@
       </div>
     </section>
 
-    <img class="full-bleed reveal-img" src="images/grey-tile-reroof.jpg" alt="Aerial view of a semi-detached house with a new grey tiled hip roof" loading="lazy" style="object-position: 50% 0%">
+    <picture><source type="image/webp" srcset="images/grey-tile-reroof.webp"><img class="full-bleed reveal-img" src="images/grey-tile-reroof.jpg" alt="Aerial view of a semi-detached house with a new grey tiled hip roof" loading="lazy" style="object-position: 50% 0%"></picture>
   </main>
 
   <!-- site-footer:start -->
@@ -233,6 +231,6 @@
     </div>
   </footer>
   <!-- site-footer:end -->
-  <script src="js/main.js?v=19"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>

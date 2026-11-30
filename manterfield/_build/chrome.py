@@ -50,7 +50,7 @@ def pages():
 
 
 def header(root, page):
-    logo = (f'<img src="{root}images/logo-mfc.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640">')
+    logo = (f'<img src="{root}images/logo-mfc-360.webp" srcset="{root}images/logo-mfc-360.webp 360w, {root}images/logo-mfc.webp 640w" sizes="(min-width: 720px) 176px, 124px" alt="Manterfield Building &amp; Roofing" width="640" height="640">')
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{root}{h}"{cur if k == page else ""}><span>0{i + 1}</span>{t}</a>'
                   for i, (h, t, k) in enumerate(NAV))
@@ -138,6 +138,8 @@ def apply():
         with open(path, "w", encoding="utf-8") as f:
             f.write(s)
     print(f"chrome: header, menu and footer written into {len(pages())} pages")
+    import optimize
+    optimize.apply(pages())
 
 
 if __name__ == "__main__":

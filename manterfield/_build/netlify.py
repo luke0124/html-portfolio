@@ -80,6 +80,8 @@ HEADERS = """\
   Cache-Control: public, max-age=2592000
 /videos/*
   Cache-Control: public, max-age=2592000
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 """
 
 

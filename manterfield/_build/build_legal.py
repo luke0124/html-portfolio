@@ -19,10 +19,7 @@ HEAD = '''<!DOCTYPE html>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#221c29">
   <link rel="icon" href="images/favicon-round.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=44">
+  <link rel="stylesheet" href="css/styles.css?v=46">
 </head>
 <body data-page="legal">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +37,7 @@ HEAD = '''<!DOCTYPE html>
 TAIL = '''      </div></div>
     </section>
   </main>
-  <script src="js/main.js?v=19"></script>
+  <script src="js/main.js?v=21"></script>
 </body>
 </html>
 '''
