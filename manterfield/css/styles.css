@@ -270,7 +270,7 @@ section { position: relative; }
 
 .directors { display: grid; gap: 0; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .directors { grid-template-columns: repeat(3, 1fr); } }
-.directors div { padding: 22px 24px 26px 0; border-top: 1px solid var(--line); }
+.directors div { padding: 22px 24px 26px 0; border-bottom: 1px solid var(--line); }
 .directors h3 { font-size: 26px; }
 .directors p { margin-top: 6px; color: var(--ink-soft); }
 
@@ -485,7 +485,7 @@ form.enquiry { display: grid; gap: 18px; }
 .areas { columns: 1; column-gap: clamp(24px, 3vw, 48px); }
 @media (min-width: 640px) { .areas { columns: 2; } }
 @media (min-width: 1024px) { .areas { columns: 4; } }
-.area { break-inside: avoid; padding: 14px 0 18px; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.area { break-inside: avoid; padding: 4px 0 18px; margin-bottom: 14px; border-bottom: 1px solid var(--line); scroll-margin-top: 110px; }
 .area h3 { font-size: 20px; letter-spacing: -0.02em; }
 .area ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .area li a { display: inline-block; padding: 5px 0; font-size: 15px; color: var(--ink-soft); }
