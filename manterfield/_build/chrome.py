@@ -50,7 +50,7 @@ def pages():
 
 
 def header(root, page):
-    logo = (f'<img src="{root}images/logo-mf.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640">')
+    logo = (f'<img src="{root}images/logo-mfb.webp" alt="Manterfield Building &amp; Roofing" width="640" height="640">')
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{root}{h}"{cur if k == page else ""}><span>0{i + 1}</span>{t}</a>'
                   for i, (h, t, k) in enumerate(NAV))
