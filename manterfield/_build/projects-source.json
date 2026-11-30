@@ -313,8 +313,8 @@
   "area": "Barnsley"
  },
  {
-  "slug": "bungalow-full-re-roof",
-  "title": "Bungalow Full Re-Roof",
+  "slug": "sheffield-re-roof",
+  "title": "Sheffield Re-Roof",
   "imgs": [
    "x",
    "x",
@@ -324,11 +324,12 @@
    "x",
    "x"
   ],
-  "text": "A complete re-roof of a detached bungalow. The old, weathered concrete tiles were stripped back to the rafters, and the roof was re-felted with a new breathable membrane and fresh battens. We then laid modern slate-effect interlocking tiles in a deep blue-black, with new ridges and leadwork around the chimney, giving the whole home a crisp, clean finish.",
+  "text": "A complete re-roof of a detached bungalow in Sheffield. The old, weathered concrete tiles were stripped back to the rafters, and the roof was re-felted with a new breathable membrane and fresh battens. We then laid modern slate-effect interlocking tiles in a deep blue-black, with new ridges and leadwork around the chimney, giving the whole home a crisp, clean finish.",
   "cats": [
    "roofing"
   ],
-  "cat": "roofing"
+  "cat": "roofing",
+  "area": "Sheffield"
  },
  {
   "slug": "mrs-lewis-large-re-roof",
